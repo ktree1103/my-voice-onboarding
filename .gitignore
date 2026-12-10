@@ -1,0 +1,22 @@
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.venv
+.env
+.env.*
+.claude/settings.local.json
+
+# Personal and company data: settings, voice recordings, company documents, generated videos.
+config.json
+.cache/
+voices/*
+!voices/README.md
+company/*
+!company/README.md
+videos/*
+!videos/example/
+!videos/template/
+videos/*/work/
+videos/*/out/

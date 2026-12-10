@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 제목</title>
+<link rel="stylesheet" href="../../engine/deck.css">
+<style>
+  /* Deck colour: one colour taken from the company logo. Every tint follows it. */
+  :root{--brand:#2347E8}
+  /* Styles only this video needs go here. */
+</style>
+</head>
+<!-- data-company: 본문 장 오른쪽 위 회사 이름 / data-title: 왼쪽 위 작은 글 / data-logo: 있으면 회사 이름 대신 로고 -->
+<body data-company="회사 이름" data-title="신규 입사자 온보딩">
+<main id="deck">
+
+  <!-- 01 표지: cover. 큰 숫자(.year)는 연도나 기수, 없어도 된다. 로고는 .mark 안에 <img>로 넣는다 -->
+  <section class="slide cover">
+    <span class="year" aria-hidden="true">2026</span>
+    <p class="kicker">신규 입사자 온보딩</p>
+    <h1>회사 이름에 오신 것을<br>환영합니다</h1>
+    <p class="lead">이 영상에서 다루는 내용을 한두 줄로 적습니다.</p>
+    <div class="mark">인사팀</div>
+  </section>
+
+  <!-- 02 목차: contents + toc -->
+  <section class="slide" data-sec="Contents">
+    <span class="year" style="font-size:260px;bottom:-60px" aria-hidden="true">03</span>
+    <div class="contents">
+      <div><h2>Contents</h2><p class="sub">오늘 볼 내용 세 가지</p></div>
+      <div class="toc">
+        <div><b>01</b><strong>첫 번째 주제</strong><span>주제를 한 줄로 설명합니다</span></div>
+        <div><b>02</b><strong>두 번째 주제</strong><span>주제를 한 줄로 설명합니다</span></div>
+        <div><b>03</b><strong>세 번째 주제</strong><span>주제를 한 줄로 설명합니다</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 간지: section. 주제가 바뀔 때 -->
+  <section class="slide section">
+    <span class="year" aria-hidden="true">01</span>
+    <p class="kicker">PART 01</p>
+    <h2>첫 번째 주제</h2>
+    <p class="lead">이 부분에서 알게 되는 것을 한 줄로 적습니다.</p>
+  </section>
+
+  <!-- 04 큰 숫자: stats. data-count는 0에서 그 숫자까지 올라간다 -->
+  <section class="slide" data-sec="01 · 첫 번째 주제">
+    <h2><span class="lt">가는 글씨 첫 마디,</span> 굵은 글씨 핵심</h2>
+    <p class="lead">제목을 보충하는 한 줄입니다. 없어도 됩니다.</p>
+    <div class="body">
+      <div class="stats">
+        <div class="stat"><div class="num"><span data-count="2015">2015</span><small>년</small></div><p>숫자의 뜻<small>보충 설명</small></p></div>
+        <div class="stat"><div class="num"><span data-count="120">120</span><small>명</small></div><p>숫자의 뜻<small>보충 설명</small></p></div>
+        <div class="stat"><div class="num"><span data-count="3">3</span><small>곳</small></div><p>숫자의 뜻<small>보충 설명</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 한 문장: focus. 미션, 꼭 기억할 한 가지 -->
+  <section class="slide focus">
+    <p class="kicker">이 문장이 무엇인지</p>
+    <p class="big">꼭 기억할 한 문장을<br><span class="lt">두 줄로 적습니다</span></p>
+    <p class="lead">필요하면 한두 줄로 풀어 줍니다.</p>
+  </section>
+
+  <!-- 06 카드: cards. --cols로 칸 수, .hot은 강조 카드, .frag는 [클릭]에 나온다 -->
+  <section class="slide" data-sec="01 · 첫 번째 주제">
+    <h2><span class="lt">나란히 놓는</span> 세 가지</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><span class="chip">이름표</span><h3>카드 제목</h3><p>카드 설명을 두세 줄로 적습니다. 해설이 말하는 내용의 핵심만 올립니다.</p></div>
+        <div class="card"><span class="chip">이름표</span><h3>카드 제목</h3><p>카드 설명을 두세 줄로 적습니다.</p></div>
+        <div class="card hot"><span class="chip">강조</span><h3>강조 카드</h3><p>가장 중요한 하나만 파랗게 칠합니다.</p></div>
+      </div>
+      <p class="note frag">아래 한 줄 결론: <em>강조할 말</em>은 파랗게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 07 순서: cards flow. 카드 사이에 화살표 -->
+  <section class="slide" data-sec="01 · 첫 번째 주제">
+    <h2><span class="lt">순서대로</span> 진행되는 일</h2>
+    <div class="body">
+      <div class="cards flow" style="--cols:4">
+        <div class="card"><span class="k">01 · 첫 단계</span><h3>단계 이름</h3><p>이 단계에서 하는 일</p></div>
+        <div class="card"><span class="k">02 · 둘째 단계</span><h3>단계 이름</h3><p>이 단계에서 하는 일</p></div>
+        <div class="card"><span class="k">03 · 셋째 단계</span><h3>단계 이름</h3><p>이 단계에서 하는 일</p></div>
+        <div class="card hot"><span class="k">04 · 마지막</span><h3>단계 이름</h3><p>이 단계에서 하는 일</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 이름–내용: kv. dt.frag 뒤의 dd.with는 같은 [클릭]에 함께 나온다 -->
+  <section class="slide" data-sec="02 · 두 번째 주제">
+    <h2><span class="lt">항목과 내용을</span> 짝지어 보여 줍니다</h2>
+    <div class="body">
+      <dl class="kv">
+        <dt>항목 이름</dt><dd>내용을 적습니다<small>보충 설명</small></dd>
+        <dt class="frag">항목 이름</dt><dd class="with">첫 번째 [클릭]에 나옵니다<small>보충 설명</small></dd>
+        <dt class="frag">항목 이름</dt><dd class="with">두 번째 [클릭]에 나옵니다<small>보충 설명</small></dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 09 비교: split + panel. panel dark는 주의할 것 -->
+  <section class="slide" data-sec="02 · 두 번째 주제">
+    <h2><span class="lt">둘을 나란히</span> 비교합니다</h2>
+    <div class="body">
+      <div class="split top">
+        <div class="panel"><h4>해도 되는 것</h4><ul><li>항목을 한 줄씩 적습니다</li><li>세 줄에서 네 줄이 알맞습니다</li><li>문장은 짧게 씁니다</li></ul></div>
+        <div class="panel dark"><h4>조심할 것</h4><ul><li><b>강조할 말</b>은 빨갛게 됩니다</li><li>항목을 한 줄씩 적습니다</li><li>문장은 짧게 씁니다</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 표: tbl. 3열 이하, 5행 이하 -->
+  <section class="slide" data-sec="02 · 두 번째 주제">
+    <h2><span class="lt">표로 정리하면</span> 한눈에 보입니다</h2>
+    <div class="body">
+      <table class="tbl">
+        <tr><th>구분</th><th>내용</th><th>방법</th></tr>
+        <tr><td>항목 이름</td><td>내용을 적습니다</td><td>신청 방법</td></tr>
+        <tr><td>항목 이름</td><td>내용을 적습니다<small>보충 설명</small></td><td>신청 방법</td></tr>
+        <tr><td>항목 이름</td><td>내용을 적습니다</td><td>신청 방법</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11 번호 카드: cards guard. 확인할 것, 원칙 -->
+  <section class="slide" data-sec="03 · 세 번째 주제">
+    <h2><span class="lt">번호를 붙여</span> 네 가지를 짚습니다</h2>
+    <div class="body">
+      <div class="cards guard" style="--cols:2">
+        <div class="card"><span class="k">01</span><h3>확인할 것</h3><p>왜 확인해야 하는지 한두 줄로 적습니다.</p></div>
+        <div class="card"><span class="k">02</span><h3>확인할 것</h3><p>왜 확인해야 하는지 한두 줄로 적습니다.</p></div>
+        <div class="card"><span class="k">03</span><h3>확인할 것</h3><p>왜 확인해야 하는지 한두 줄로 적습니다.</p></div>
+        <div class="card"><span class="k">04</span><h3>확인할 것</h3><p>왜 확인해야 하는지 한두 줄로 적습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 일정: steps. 번호는 자동 -->
+  <section class="slide" data-sec="03 · 세 번째 주제">
+    <h2><span class="lt">날짜를 따라가는</span> 일정</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><div class="when">1일 차</div><h3>하는 일</h3><p>무엇을 하는지 한두 줄</p></li>
+        <li><div class="when">2일 차</div><h3>하는 일</h3><p>무엇을 하는지 한두 줄</p></li>
+        <li><div class="when">3일 차</div><h3>하는 일</h3><p>무엇을 하는지 한두 줄</p></li>
+        <li><div class="when">5일 차</div><h3>하는 일</h3><p>무엇을 하는지 한두 줄</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 13 꼭 할 일: check + 사선 캡슐 장식(caps) -->
+  <section class="slide" data-sec="03 · 세 번째 주제">
+    <div class="caps" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2><span class="lt">꼭 할 일은</span><br>세 가지입니다</h2>
+    <div class="body">
+      <ul class="check">
+        <li>첫 번째 할 일<small>보충 설명</small></li>
+        <li class="frag">두 번째 할 일<small>보충 설명</small></li>
+        <li class="frag">세 번째 할 일<small>보충 설명</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 14 짧은 항목: bullets + 주의 알림(note warnbox) -->
+  <section class="slide" data-sec="03 · 세 번째 주제">
+    <h2><span class="lt">짧은 항목은</span> 목록으로</h2>
+    <div class="body">
+      <ul class="bullets">
+        <li>항목을 한 줄로 적습니다<small>보충 설명을 작게 붙일 수 있습니다</small></li>
+        <li>항목은 세 개에서 다섯 개가 알맞습니다</li>
+        <li>넘치면 장을 나눕니다</li>
+      </ul>
+      <p class="note warnbox">주의할 점은 빨간 테두리로: <em>하면 안 되는 것</em>을 적습니다.</p>
+    </div>
+  </section>
+
+  <!-- 15 마무리: closing -->
+  <section class="slide closing">
+    <p class="kicker">마지막으로 전하는 한마디</p>
+    <h1>함께 일하게 되어<br>반갑습니다</h1>
+    <div class="meta"><span>회사 이름 인사팀 · 문의처</span></div>
+  </section>
+
+</main>
+<script src="../../engine/deck.js"></script>
+</body>
+</html>

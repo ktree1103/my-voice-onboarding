@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 80" role="img" aria-label="새봄상사">
+  <title>새봄상사 (가상의 회사)</title>
+  <circle cx="40" cy="40" r="34" fill="#2347E8"/>
+  <path d="M40 62V36M40 46c-12 0-17-7-17-17 11 0 17 6 17 17Zm0-8c0-10 6-16 16-16 0 10-6 16-16 16Z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="54" font-family="SUIT,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#14171F">새봄상사</text>
+</svg>

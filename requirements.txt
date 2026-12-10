@@ -1,0 +1,14 @@
+# Versions verified together on Apple Silicon (Python 3.12).
+# OmniVoice: zero-shot voice cloning TTS - https://github.com/k2-fsa/OmniVoice
+# Code is Apache-2.0, but the pre-trained weights are CC-BY-NC (non-commercial use only).
+omnivoice==0.2.1
+# Whisper large-v3 re-transcribes every sentence to catch misreadings (MIT).
+faster-whisper==1.2.1
+# PyAV 19 removed an argument faster-whisper 1.2.1 passes (TypeError: metadata_errors).
+av==18.1.0
+soundfile
+numpy
+# torch 2.13.0 segfaults while loading weights on MPS; 2.12.0 works.
+torch==2.12.0
+# Drives the installed Google Chrome to record the slide deck.
+playwright

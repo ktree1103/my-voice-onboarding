@@ -1,0 +1,10 @@
+{
+  "company": "새봄상사",
+  "voice": "voices/hr.m4a",
+  "tempo": 1.0,
+  "brand": "#2347E8",
+  "logo": "company.example/assets/logo.svg",
+  "pronunciations": {
+    "saebom": "새봄"
+  }
+}
