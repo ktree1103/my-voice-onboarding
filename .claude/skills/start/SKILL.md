@@ -25,6 +25,16 @@ description: 처음 설정. 이 저장소를 막 받은 인사 담당자와 함�
   `uv`가 있으면 `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`가 훨씬 빠르다. Windows에서는 `.venv/bin/python` 대신 `.venv\Scripts\python`이다.
   첫 음성 합성 때 OmniVoice와 Whisper large-v3 모델을 Hugging Face에서 받는다(수 GB). 디스크 공간과 시간이 든다고 알린다.
 
+### Windows
+
+Windows에서는 명령이 다르다. README의 "Windows에서 쓰기" 절을 따른다. 요점:
+
+- `python3` 대신 `py -3.12`, `.venv/bin/python` 대신 `.venv\Scripts\python`.
+- 설치는 `winget`(Python 3.12, ffmpeg, Git, Chrome). 설치 뒤 터미널을 새로 열어야 `ffmpeg`가 잡힌다.
+- **NVIDIA GPU가 있으면 CUDA용 torch로 바꿔 설치해야 GPU를 쓴다.** 기본 설치는 CPU용이다. `tts.py` 출력의 `device:` 줄이 `cuda`인지 확인한다.
+- GPU가 없는 사무용 노트북이면 음성 합성이 매우 느리다는 점을 샘플을 만들기 전에 알린다.
+- Windows에서는 검증하지 않았다. 막히면 오류 메시지를 그대로 사용자에게 전하고, 해결했으면 README에 반영하도록 권한다.
+
 ## 2. 알려야 할 것 두 가지
 
 설정을 진행하기 전에 짧게 알리고 넘어간다.

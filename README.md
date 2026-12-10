@@ -35,6 +35,7 @@
 - [전체 흐름](#전체-흐름)
 - [무엇이 필요한가](#무엇이-필요한가)
 - [빠른 시작: AI 에이전트와 함께](#빠른-시작-ai-에이전트와-함께)
+- [Windows에서 쓰기](#windows에서-쓰기)
 - [단계별 안내](#단계별-안내)
 - [영상을 고칠 때](#영상을-고칠-때)
 - [AI 에이전트 없이 직접 실행하기](#ai-에이전트-없이-직접-실행하기)
@@ -77,7 +78,7 @@ company/assets/       슬라이드(deck.html)       자료와 맞는지         
 
 | | |
 |---|---|
-| 컴퓨터 | Apple Silicon Mac(M1 이상) 또는 NVIDIA GPU가 있는 PC 권장. CPU만으로도 돌아가지만 음성 합성이 몇 배 느리다. **Apple Silicon Mac에서만 검증했다.** |
+| 컴퓨터 | Apple Silicon Mac(M1 이상) 또는 NVIDIA GPU가 있는 PC 권장. CPU만으로도 돌아가지만 음성 합성이 훨씬 느리다. **Apple Silicon Mac에서만 검증했다.** Windows는 [Windows에서 쓰기](#windows에서-쓰기)를 본다. |
 | 프로그램 | Python 3.10~3.12(3.12에서 검증), [ffmpeg](https://ffmpeg.org/), Google Chrome |
 | 디스크 | **10 GB 이상의 빈 공간.** 패키지 1.3 GB + OmniVoice 모델 3.0 GB + Whisper large-v3 모델 2.9 GB = 약 7 GB를 쓴다. 모델은 첫 생성 때 Hugging Face에서 받는다. |
 | 녹음 | 조용한 곳에서 녹음한 8~15초 목소리. 휴대폰 음성 메모면 된다. |
@@ -115,6 +116,122 @@ company 폴더 자료로 신규 입사자 온보딩 영상 만들어 줘
 ```
 
 Claude Code에서는 `/start`(처음 설정)와 `/onboarding-video`(영상 만들기) 명령으로도 부를 수 있다. Codex를 비롯한 다른 에이전트는 `AGENTS.md`를 읽고 같은 절차를 따른다. 어느 쪽이든 말로 부탁하는 방법은 같다.
+
+## Windows에서 쓰기
+
+> [!WARNING]
+> **Windows에서는 아직 끝까지 돌려 보지 못했다.** 아래는 코드를 Windows에서도 돌아가도록 쓰고 정리한 안내이고, 실제 검증은 Apple Silicon Mac에서만 했다. 막히는 곳이 있으면 오류 메시지와 함께 이슈로 알려 주면 반영한다.
+
+### 먼저 확인할 것: 그래픽카드
+
+목소리 합성은 그래픽카드(GPU)가 있어야 빠르다. 작업 관리자(Ctrl+Shift+Esc) → 성능 → GPU에서 이름을 확인한다.
+
+| 내 컴퓨터 | 결과 |
+|---|---|
+| NVIDIA 그래픽카드(GeForce RTX 등) | 쓸 수 있다. 아래 4단계에서 GPU용 torch를 설치한다. |
+| 내장 그래픽만 있는 사무용 노트북(Intel, AMD) | 돌아가기는 하지만 CPU로 합성해서 **매우 느리다.** 3분짜리 영상에 한 시간 넘게 걸릴 수 있다(재 보지 않은 예상이다). 문장 두세 개로 먼저 시험해 본다. |
+
+슬라이드와 대본을 쓰고 브라우저로 넘겨 보는 것까지는 어느 컴퓨터에서나 된다. 느린 것은 목소리 합성 단계뿐이다.
+
+### 1. 프로그램 설치
+
+PowerShell(시작 메뉴에서 "PowerShell" 검색)을 열고 한 줄씩 실행한다. 이미 있는 것은 건너뛴다.
+
+```powershell
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+winget install Git.Git
+winget install Google.Chrome
+```
+
+**설치가 끝나면 PowerShell 창을 닫고 새로 연다.** 그래야 `ffmpeg`와 `git` 명령이 잡힌다. 새 창에서 확인한다.
+
+```powershell
+py -3.12 --version     # Python 3.12.x
+ffmpeg -version
+git --version
+```
+
+### 2. AI 에이전트 설치
+
+Claude Code나 Codex 가운데 구독하고 있는 것을 설치한다. 설치 방법은 바뀔 수 있으니 공식 안내를 따른다.
+
+- Claude Code: <https://code.claude.com/docs/en/setup>
+- Codex: <https://learn.chatgpt.com/docs/codex/cli>
+
+### 3. 저장소 받기
+
+경로에 한글이나 공백이 없는 곳에 받는 것이 안전하다(예: `C:\work`).
+
+```powershell
+mkdir C:\work
+cd C:\work
+git clone https://github.com/ktree1103/my-voice-onboarding.git
+cd my-voice-onboarding
+```
+
+여기서 `claude`(또는 `codex`)를 실행해 "시작하자"라고 하면 아래 4~6단계를 에이전트가 진행한다. 직접 하려면 계속 읽는다.
+
+### 4. 패키지 설치
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**NVIDIA 그래픽카드가 있으면 한 가지를 더 한다.** 위 명령은 CPU용 torch를 설치하므로, GPU용으로 바꿔 설치해야 그래픽카드를 쓴다. <https://pytorch.org/get-started/locally/>에서 Stable · Windows · Pip · Python · CUDA를 고르면 설치 명령이 나온다. 그 명령 맨 끝의 주소(`--index-url …`)를 그대로 써서 아래처럼 실행한다.
+
+```powershell
+.venv\Scripts\python -m pip install --force-reinstall torch torchaudio --index-url <사이트가 알려 준 주소>
+```
+
+GPU가 잡혔는지 확인한다. `True`가 나와야 한다.
+
+```powershell
+.venv\Scripts\python -c "import torch; print(torch.cuda.is_available())"
+```
+
+`False`면 NVIDIA 그래픽 드라이버를 최신으로 올리고 다시 설치해 본다. (`requirements.txt`가 torch를 2.12.0으로 고정한 것은 Mac에서 겪은 문제 때문이라, Windows에서는 사이트가 주는 최신 버전을 써도 된다.)
+
+### 5. 목소리와 설정
+
+- 녹음은 휴대폰 음성 메모나 Windows "녹음기" 앱으로 한다. 파일을 `voices` 폴더에 `hr.m4a`로 넣고, 녹음에서 말한 문장을 메모장으로 `voices\hr.txt`에 적는다. **저장할 때 인코딩을 UTF-8로 고른다.**
+- 설정 파일을 만든다.
+
+```powershell
+copy config.example.json config.json
+notepad config.json        # voice를 내 녹음 경로로 고친다. 저장 인코딩은 UTF-8
+```
+
+### 6. 예시 영상 만들기
+
+Mac용 안내의 명령에서 두 가지만 바꾸면 된다.
+
+| Mac·Linux | Windows |
+|---|---|
+| `python3 scripts/…` | `py -3.12 scripts\…` |
+| `.venv/bin/python scripts/…` | `.venv\Scripts\python scripts\…` |
+
+```powershell
+py -3.12 scripts\script_text.py example                      # 대본 검사, 마지막 줄 OK
+.venv\Scripts\python scripts\tts.py example --slides 1-2     # 목소리 샘플
+.venv\Scripts\python scripts\make_video.py example           # 영상 생성, 마지막 줄 OK
+start videos\example\out\example.mp4                         # 결과 열기
+start videos\example\deck.html                               # 슬라이드를 브라우저로 열기
+```
+
+목소리 샘플을 만들 때 출력 첫머리의 `device:` 줄을 본다. `cuda`면 그래픽카드를 쓰는 것이고, `cpu`면 4단계의 GPU용 torch 설치가 되지 않은 것이다.
+
+### Windows에서 자주 겪는 문제
+
+- **`ffmpeg`를 찾지 못한다**: 설치한 뒤 PowerShell을 새로 열지 않은 경우다. 창을 닫고 다시 연다.
+- **`python`을 치면 Microsoft Store가 열린다**: `python` 대신 `py -3.12`를 쓴다.
+- **글자가 깨져 보인다(대본·설정 파일)**: 메모장에서 "다른 이름으로 저장" → 인코딩 UTF-8로 다시 저장한다.
+- **모델을 받을 때 symlink 경고가 나온다**: Hugging Face가 내는 안내이고 무시해도 된다. 디스크를 조금 더 쓸 뿐이다.
+- **메모리가 부족하다는 오류(`CUDA out of memory`)**: 다른 프로그램(특히 게임, 브라우저 탭)을 닫고 다시 실행한다. 만든 문장은 저장되어 있어 이어서 진행된다.
+- **회사 컴퓨터에서 `winget`이나 설치가 막혀 있다**: 관리자 권한이 필요한 경우다. 전산 담당자에게 Python 3.12, ffmpeg, Git, Chrome 설치와 Hugging Face(`huggingface.co`) 접속 허용을 요청한다.
+
+WSL(Windows 안의 리눅스)을 쓰는 사람은 Linux 안내대로 설치하면 된다. 그때는 Chrome 대신 `.venv/bin/python -m playwright install --with-deps chromium`으로 녹화용 브라우저를 설치한다.
 
 ## 단계별 안내
 
@@ -196,7 +313,7 @@ company 폴더 자료로 신규 입사자 온보딩 영상 만들어 줘
 
 ## AI 에이전트 없이 직접 실행하기
 
-예시 영상을 내 목소리로 만들어 보는 순서다. Windows에서는 `.venv/bin/python` 대신 `.venv\Scripts\python`을 쓴다.
+예시 영상을 내 목소리로 만들어 보는 순서다. 아래는 Mac·Linux 기준이고, Windows 명령은 [Windows에서 쓰기](#windows에서-쓰기)에 있다.
 
 ```bash
 # 1. 설치

@@ -6,6 +6,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+# On Windows, output captured by another program (an AI agent, make_video.py) is encoded in
+# the system code page (cp949); a character outside it must not crash the script.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = Path(__file__).resolve().parent.parent
 VIDEOS = ROOT / "videos"
 CACHE = ROOT / ".cache"            # per-sentence audio, shared by every video

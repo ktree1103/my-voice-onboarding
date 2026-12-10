@@ -8,9 +8,13 @@ Stages run as separate processes (the TTS stage has to hard-exit, see tts.py). T
 is OK when the final video passed its checks.
 """
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402,F401  (console encoding guard)
 
 HERE = Path(__file__).resolve().parent
 STAGES = ["check", "voice", "timeline", "record", "join"]
@@ -35,8 +39,11 @@ def main():
         print(f"\n=== {stage} ===", flush=True)
         script, *rest = commands[stage]
         quiet = stage == "check"       # the spoken text was reviewed before this point
+        # UTF-8 mode so the captured Korean output decodes the same way on Windows.
         r = subprocess.run([sys.executable, str(HERE / script), *rest],
-                           stdout=subprocess.PIPE if quiet else None, text=True)
+                           stdout=subprocess.PIPE if quiet else None, text=True,
+                           encoding="utf-8", errors="replace",
+                           env={**os.environ, "PYTHONUTF8": "1"})
         if quiet:
             print("\n".join(r.stdout.strip().splitlines()[-2:]) if r.returncode == 0 else r.stdout)
         if r.returncode:
