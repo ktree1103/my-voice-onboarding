@@ -2,6 +2,19 @@
 
 **인사 담당자 목소리로 만드는 신규 입사자 온보딩 영상.** 회사 자료(마크다운)와 10초짜리 목소리 녹음 하나를 넣으면, AI가 슬라이드와 대본을 쓰고 그 목소리로 읽어 교육 영상(mp4)으로 만든다. 촬영도, 영상 편집 프로그램도 필요 없다.
 
+> [!IMPORTANT]
+> ## 디스크 공간이 10 GB쯤 필요합니다
+>
+> 설치하면 패키지와 AI 모델이 **약 7 GB**를 차지합니다. 여유를 두고 **10 GB 이상** 비워 두고 시작하세요.
+>
+> | | 크기 |
+> |---|---|
+> | Python 패키지 (`.venv`) | 약 1.3 GB |
+> | 목소리 복제 모델 OmniVoice | 약 3.0 GB |
+> | 받아 적기 모델 Whisper large-v3 | 약 2.9 GB |
+>
+> 모델 두 개는 처음 음성을 만들 때 Hugging Face에서 자동으로 내려받습니다(`~/.cache/huggingface`). 그래서 **첫 실행은 인터넷 속도에 따라 10~30분쯤 더 걸립니다.** 회사 노트북이라면 용량과 내려받기 제한을 먼저 확인하세요.
+
 ![예시 영상의 슬라이드 여섯 장](docs/images/preview.png)
 
 위 그림은 저장소에 들어 있는 예시(가상의 회사 "새봄상사")로 만든 영상의 장면이다.
@@ -55,7 +68,7 @@ company/assets/       슬라이드(deck.html)       자료와 맞는지         
 |---|---|
 | 컴퓨터 | Apple Silicon Mac(M1 이상) 또는 NVIDIA GPU가 있는 PC 권장. CPU만으로도 돌아가지만 음성 합성이 몇 배 느리다. **Apple Silicon Mac에서만 검증했다.** |
 | 프로그램 | Python 3.10~3.12(3.12에서 검증), [ffmpeg](https://ffmpeg.org/), Google Chrome |
-| 디스크 | 패키지와 모델을 합쳐 10 GB쯤. 첫 생성 때 Hugging Face에서 OmniVoice와 Whisper large-v3 모델을 받는다. |
+| 디스크 | **10 GB 이상의 빈 공간.** 패키지 1.3 GB + OmniVoice 모델 3.0 GB + Whisper large-v3 모델 2.9 GB = 약 7 GB를 쓴다. 모델은 첫 생성 때 Hugging Face에서 받는다. |
 | 녹음 | 조용한 곳에서 녹음한 8~15초 목소리. 휴대폰 음성 메모면 된다. |
 | AI 에이전트 | [Claude Code](https://claude.com/claude-code)처럼 폴더의 파일을 읽고 쓰는 AI 코딩 에이전트. 슬라이드와 대본을 쓰는 데 필요하다. 이미 쓴 슬라이드·대본으로 영상을 뽑는 것은 에이전트 없이 된다. |
 
